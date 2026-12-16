@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Find practical e-books for personal growth, leadership, and a more intentional life at Victory Pages."
+    />
+    <meta name="theme-color" content="#f8f6f0" />
+    <title>Victory Pages — Books for your next chapter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/book.css" />
+    <script src="/book.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Victory Pages home"
+        ><span class="brand-icon">V<span>P</span></span
+        ><span class="brand-name"
+          >VICTORY <b>PAGES</b><small>READ INTO YOUR POTENTIAL</small></span
+        ></a
+      >
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-label="Open menu"
+      >
+        ☰
+      </button>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="active" href="/">Book hub</a
+        ><a href="/about.html">Our story</a
+        ><a href="/store.html">E-book store</a
+        ><a href="/membership.html">Membership</a
+        ><a href="/contact.html">Contact</a>
+      </nav>
+      <button
+        class="cart-toggle"
+        type="button"
+        aria-label="Open shopping basket"
+      >
+        Basket <span class="cart-count" data-cart-count>0</span>
+      </button>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> YOUR PERSONAL BOOK HUB</p>
+          <h1>Your reading life,<br /><em>all in one place.</em></h1>
+          <p class="hero-intro">
+            Find your next read, explore every topic, and keep the books you
+            love close at hand.
+          </p>
+          <form class="hub-search" data-hub-search role="search">
+            <label for="hub-search-input"
+              >Search books, authors, or topics</label
+            >
+            <div class="hub-search-row">
+              <span aria-hidden="true">⌕</span>
+              <input
+                id="hub-search-input"
+                data-book-search
+                type="search"
+                placeholder="What would you like to read?"
+                autocomplete="off"
+              />
+              <button class="button button-dark" type="submit">
+                Search <span>↗</span>
+              </button>
+            </div>
+          </form>
+          <div class="hero-actions">
+            <button
+              class="hub-shelf-button"
+              type="button"
+              data-shelf-toggle
+              aria-pressed="false"
+            >
+              <span aria-hidden="true">♡</span> My shelf
+              <b data-shelf-total>0</b>
+            </button>
+            <a class="quiet-link" href="/store.html"
+              >Open the full store <span>→</span></a
+            >
+          </div>
+          <p class="shelf-note">Your saved books stay on this device.</p>
+        </div>
+        <div
+          class="hero-art"
+          aria-label="Illustration of books celebrating personal growth"
+        >
+          <div class="hero-sun"></div>
+          <div class="hero-leaf leaf-one">✳</div>
+          <div class="hero-leaf leaf-two">✳</div>
+          <div class="hero-book book-one">
+            <span>MAKE ROOM<br />FOR MORE</span
+            ><small>THE COURAGE TO BEGIN</small>
+          </div>
+          <div class="hero-book book-two">
+            <span>YOUR NEXT<br />CHAPTER</span><small>BY VICTORY PAGES</small>
+          </div>
+          <div class="hero-book book-three">
+            <span>GROW AT<br />YOUR PACE</span><small>A PRACTICAL GUIDE</small>
+          </div>
+          <span class="art-corner">✦ &nbsp; KEEP TURNING &nbsp; ✦</span>
+        </div>
+        <div class="hero-bottom">READ A LITTLE. GROW A LOT. <span>↓</span></div>
+      </section>
+
+      <section class="hub-overview" aria-label="Your book hub at a glance">
+        <div>
+          <span class="overview-icon" aria-hidden="true">▤</span>
+          <p>
+            <strong><b data-book-total>8</b> e-books</strong
+            ><small>Browse the complete library</small>
+          </p>
+        </div>
+        <div>
+          <span class="overview-icon" aria-hidden="true">✳</span>
+          <p>
+            <strong><b data-category-total>0</b> topics</strong
+            ><small>Find a subject that speaks to you</small>
+          </p>
+        </div>
+        <div>
+          <span class="overview-icon" aria-hidden="true">♡</span>
+          <p>
+            <strong><b data-shelf-total>0</b> saved</strong
+            ><small>Your personal shelf, on this device</small>
+          </p>
+        </div>
+        <a class="overview-link" href="/membership.html"
+          ><span>✦</span><strong>Reading community</strong
+          ><small>Join for free updates ↗</small></a
+        >
+      </section>
+
+      <section class="section hub-library" id="library">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> YOUR WHOLE LIBRARY, RIGHT HERE</p>
+            <h2>Find your next <em>read.</em></h2>
+          </div>
+          <button
+            class="text-link hub-shelf-link"
+            type="button"
+            data-shelf-toggle
+            aria-pressed="false"
+          >
+            My shelf <span data-shelf-count>0</span> <span>↗</span>
+          </button>
+        </div>
+        <div
+          class="filter-list hub-filters"
+          data-book-filters
+          aria-label="Filter by topic"
+        >
+          <button class="filter-chip active" type="button" data-category="all">
+            Everything
+          </button>
+        </div>
+        <p class="store-result-count" data-result-count aria-live="polite">
+          Loading your library…
+        </p>
+        <div class="book-grid hub-book-grid" data-store-books>
+          <p class="loading-note">Opening the library…</p>
+        </div>
+        <div class="empty-state" data-empty-state hidden>
+          <span>✦</span>
+          <h2>No books here just yet.</h2>
+          <p>Try a different search or save a book to build your shelf.</p>
+          <button class="text-link" type="button" data-clear-search>
+            Show all books ↗
+          </button>
+        </div>
+      </section>
+
+      <section class="hub-shortcuts" aria-label="More in your book hub">
+        <a href="/store.html"
+          ><span>01</span><strong>Shop the collection</strong
+          ><small>Book details and previews ↗</small></a
+        >
+        <a href="/membership.html"
+          ><span>02</span><strong>Join the community</strong
+          ><small>Reading notes and updates ↗</small></a
+        >
+        <a href="/contact.html"
+          ><span>03</span><strong>Need a hand?</strong
+          ><small>Get in touch with us ↗</small></a
+        >
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="/"
+        ><span class="brand-icon">V<span>P</span></span
+        ><span class="brand-name"
+          >VICTORY <b>PAGES</b><small>READ INTO YOUR POTENTIAL</small></span
+        ></a
+      >
+      <p>Good reads for the life you’re building.</p>
+      <div class="footer-links">
+        <a href="/about.html">Our story</a><a href="/store.html">Store</a
+        ><a href="/contact.html">Contact</a>
+      </div>
+      <small class="copyright">© <span data-year></span> Victory Pages</small>
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Get in touch with Victory Pages about our e-books, membership, or anything else."
+    />
+    <meta name="theme-color" content="#f8f6f0" />
+    <title>Contact — Victory Pages</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/book.css" />
+    <script src="/book.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Victory Pages home"
+        ><span class="brand-icon">V<span>P</span></span
+        ><span class="brand-name"
+          >VICTORY <b>PAGES</b><small>READ INTO YOUR POTENTIAL</small></span
+        ></a
+      ><button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-label="Open menu"
+      >
+        ☰
+      </button>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a><a href="/about.html">Our story</a
+        ><a href="/store.html">E-book store</a
+        ><a href="/membership.html">Membership</a
+        ><a class="active" href="/contact.html">Contact</a>
+      </nav>
+      <button
+        class="cart-toggle"
+        type="button"
+        aria-label="Open shopping basket"
+      >
+        Basket <span class="cart-count" data-cart-count>0</span>
+      </button>
+    </header>
+    <main>
+      <section class="page-hero">
+        <p class="eyebrow"><span></span> WE’RE HAPPY YOU’RE HERE</p>
+        <h1>Let’s <em>talk.</em></h1>
+        <p>
+          Questions about a book, your basket, or the reading community? Send us
+          a note and we’ll get back to you.
+        </p>
+        <div class="page-hero-doodle" aria-hidden="true">✦</div>
+      </section>
+      <section class="contact-section section">
+        <div class="contact-copy">
+          <p class="eyebrow"><span></span> SEND A LITTLE NOTE</p>
+          <h2>What’s on<br />your <em>mind?</em></h2>
+          <p>
+            We love hearing from readers. Share a question, a suggestion, or
+            simply tell us what you’ve been reading lately.
+          </p>
+          <div class="contact-aside">
+            <span>✳</span>
+            <p>
+              <strong>A quick note</strong><br />Victory Pages is an online
+              bookshop. We currently reply by email, so please include an
+              address where we can reach you.
+            </p>
+          </div>
+          <a class="quiet-link" href="/store.html"
+            >Still browsing? Visit the store <span>→</span></a
+          >
+        </div>
+        <form class="form-card contact-form" data-contact-form>
+          <label for="contact-name">Your name</label
+          ><input
+            id="contact-name"
+            name="name"
+            type="text"
+            placeholder="Your name"
+            autocomplete="name"
+            minlength="2"
+            maxlength="80"
+            required
+          /><label for="contact-email">Email address</label
+          ><input
+            id="contact-email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            maxlength="254"
+            required
+          /><label for="contact-subject">What’s this about?</label
+          ><select id="contact-subject" name="subject" required>
+            <option value="" disabled selected>Choose a topic</option>
+            <option>Question about an e-book</option>
+            <option>Membership</option>
+            <option>Order enquiry</option>
+            <option>Feedback or suggestion</option>
+            <option>Something else</option></select
+          ><label for="contact-message">Your message</label
+          ><textarea
+            id="contact-message"
+            name="message"
+            rows="5"
+            placeholder="Write your note here…"
+            minlength="10"
+            maxlength="3000"
+            required
+          ></textarea
+          ><button class="button button-dark form-submit" type="submit">
+            Send your note <span>↗</span>
+          </button>
+          <p class="form-message" data-form-message aria-live="polite">
+            Please don’t include payment card details or other sensitive
+            information.
+          </p>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="/"
+        ><span class="brand-icon">V<span>P</span></span
+        ><span class="brand-name"
+          >VICTORY <b>PAGES</b><small>READ INTO YOUR POTENTIAL</small></span
+        ></a
+      >
+      <p>Good reads for the life you’re building.</p>
+      <div class="footer-links">
+        <a href="/about.html">Our story</a><a href="/store.html">Store</a
+        ><a href="/contact.html">Contact</a>
+      </div>
+      <small class="copyright">© <span data-year></span> Victory Pages</small>
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
