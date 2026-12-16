@@ -1,32 +1,31 @@
-# Victory Pages
+# Elite Market
 
-A responsive e-book storefront built with HTML, CSS, vanilla JavaScript, Python, Flask, and SQLite.
+A responsive marketplace-style storefront for browsing everyday products.
+Search and category filters, a persistent shopping cart, account registration
+and sign-in, demo checkout, and SQLite-backed product, account, and order data
+are included.
+Product photos are served from Unsplash. Cart quantities and contents persist
+in the browser, and the checkout summary is calculated from the cart. An
+internet connection is required to load the Unsplash photos.
 
 ## Run locally
 
-1. Install Python 3.10 or later.
-2. (Recommended) Create a virtual environment: `python -m venv .venv`
-3. Activate it in PowerShell: `.\.venv\Scripts\Activate.ps1`
-4. Install Flask: `python -m pip install -r requirements.txt`
-5. Start the website: `python app.py`
-6. Open [http://127.0.0.1:5000](http://127.0.0.1:5000).
+1. Install Python 3.8 or newer if it is not already installed.
+2. From this folder, run `python server.py`.
+3. Open `http://127.0.0.1:8000` in your browser.
 
-The database is created and seeded automatically at `instance\victory_pages.sqlite3`.
+The server creates `shop.db` in this folder on first run. Stop the local server
+with Ctrl+C.
 
-## What works
+## Checkout and payments
 
-- Responsive book hub, about, store, membership, and contact pages.
-- E-book catalog with search, topic filters, details, and reading previews.
-- Unified homepage with the full catalog, category shortcuts, and a saved personal shelf (stored in this browser; no account required).
-- Basket stored in the browser, with quantities and server-calculated totals.
-- Membership registration and contact form submissions saved to SQLite.
-- Order requests saved to SQLite. This demo does **not** process payments or deliver e-book downloads.
+Checkout is in demo mode: orders are saved with an `awaiting_payment` status.
+The demo payment option does not process a charge, and the app never asks for or
+stores card details. Cash on delivery is recorded as a preference only. To take
+real payments, connect a payment provider such as Stripe or PayPal using its
+hosted checkout or tokenized payment flow; do not collect raw card numbers in
+this app.
 
-## API
-
-- `GET /api/books` — list e-books; optional `q` and `category` query parameters.
-- `GET /api/books/<id>` — e-book details and sample.
-- `GET /api/categories` — available store categories.
-- `POST /api/membership` — join with JSON: `{"name":"Reader","email":"reader@example.com","consent":true}`.
-- `POST /api/contact` — submit `name`, `email`, `subject`, and `message`.
-- `POST /api/orders` — save an order request with `email` and `items`, e.g. `{"email":"reader@example.com","items":[{"book_id":1,"quantity":1}]}`.
+This local development server uses HTTP and is not production-ready. A public
+deployment needs HTTPS, production-grade hosting and monitoring, and a payment
+provider integration.

@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="`en`">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#131921" />
+    <meta
+      name="description"
+      content="Shop useful everyday finds, home goods, accessories, and stationery at Elite Market."
+    />
+    <title>Elite Market — Everyday shopping made easy</title>
+    <link rel="stylesheet" href="/store.css" />
+    <script src="/shop.js" defer></script>
+  </head>
+  <body>
+    <div class="market-topbar">
+      <a class="market-logo" href="/" aria-label="Elite Market home">
+        ELITE<span>MARKET</span>
+      </a>
+      <div class="delivery-label">
+        <span aria-hidden="true">⌖</span>
+        <span>Deliver to<strong>Your location</strong></span>
+      </div>
+      <label class="market-search">
+        <span class="sr-only">Search products</span>
+        <input
+          id="product-search"
+          type="search"
+          placeholder="Search Elite Market"
+          autocomplete="off"
+        />
+        <button type="button" aria-label="Search products">⌕</button>
+      </label>
+      <button class="market-account" id="account-button" type="button">
+        <span>Welcome</span><strong id="account-name">Sign in / Account</strong>
+      </button>
+      <button class="market-orders" id="orders-button-top" type="button">
+        <span>Your</span><strong>Orders</strong>
+      </button>
+      <button
+        class="market-bag"
+        id="bag-button"
+        type="button"
+        aria-label="Open shopping bag"
+      >
+        <span class="bag-icon" aria-hidden="true">🛒</span>
+        <span>Cart</span>
+        <span
+          class="bag-count"
+          id="bag-count"
+          aria-live="polite"
+          aria-atomic="true"
+          >0</span
+        >
+      </button>
+    </div>
+
+    <nav class="market-nav" aria-label="Product categories">
+      <a href="#shop" class="nav-all">☰ <span>All</span></a>
+      <a href="#shop" data-nav-category="All">Today's deals</a>
+      <a href="#shop" data-nav-category="Home">Home & living</a>
+      <a href="#shop" data-nav-category="Accessories">Accessories</a>
+      <a href="#shop" data-nav-category="Stationery">Stationery</a>
+      <span class="nav-promo">Everyday finds. Great prices.</span>
+    </nav>
+
+    <main>
+      <section class="market-hero" aria-label="Welcome to Elite Market">
+        <div class="hero-copy">
+          <p class="hero-kicker">THE EVERYDAY MARKETPLACE</p>
+          <h1>Good finds.<br /><span>Better everyday.</span></h1>
+          <p>
+            Discover useful essentials for your home, your work, and everywhere
+            in between.
+          </p>
+          <a class="hero-cta" href="#shop"
+            >Shop all products <span aria-hidden="true">→</span></a
+          >
+        </div>
+        <div class="hero-collage" aria-hidden="true">
+          <div class="collage-sun"></div>
+          <span class="collage-item collage-tote">👜</span>
+          <span class="collage-item collage-mug">☕</span>
+          <span class="collage-item collage-journal">📓</span>
+          <span class="collage-item collage-candle">🕯️</span>
+          <span class="collage-note">YOUR NEXT<br />GOOD FIND</span>
+        </div>
+        <div class="hero-side-card">
+          <span class="side-card-icon" aria-hidden="true">✦</span>
+          <strong>A little more joy<br />in every delivery.</strong>
+          <span>Browse the everyday edit</span>
+          <a href="#shop" aria-label="Explore products">↗</a>
+        </div>
+      </section>
+
+      <section class="benefit-strip" aria-label="Shopping benefits">
+        <div>
+          <span aria-hidden="true">🚚</span>
+          <p><strong>Easy delivery</strong><small>Right to your door</small></p>
+        </div>
+        <div>
+          <span aria-hidden="true">🔒</span>
+          <p>
+            <strong>Secure checkout</strong
+            ><small>Your details stay safe</small>
+          </p>
+        </div>
+        <div>
+          <span aria-hidden="true">↩</span>
+          <p>
+            <strong>Simple shopping</strong><small>Find what you need</small>
+          </p>
+        </div>
+        <div>
+          <span aria-hidden="true">♡</span>
+          <p>
+            <strong>Everyday favorites</strong
+            ><small>Picked for real life</small>
+          </p>
+        </div>
+      </section>
+
+      <section class="shop-section marketplace-shop" id="shop">
+        <div class="shop-heading market-shop-heading">
+          <div>
+            <p class="section-kicker">EXPLORE THE MARKET</p>
+            <h2>Shop popular finds</h2>
+            <p class="market-subtitle">
+              Useful little things, ready for your everyday.
+            </p>
+          </div>
+          <label class="search-wrap shop-search">
+            <span class="sr-only">Search products</span>
+            <input
+              id="product-search-secondary"
+              type="search"
+              placeholder="Search products"
+              autocomplete="off"
+            />
+            <span aria-hidden="true">⌕</span>
+          </label>
+        </div>
+        <div
+          class="market-categories"
+          id="filter-row"
+          aria-label="Filter products by category"
+        >
+          <button
+            class="filter-chip is-active"
+            data-category="All"
+            type="button"
+          >
+            All products
+          </button>
+          <button class="filter-chip" data-category="Home" type="button">
+            Home & living
+          </button>
+          <button class="filter-chip" data-category="Accessories" type="button">
+            Accessories
+          </button>
+          <button class="filter-chip" data-category="Stationery" type="button">
+            Stationery
+          </button>
+          <span class="product-count" id="product-count"></span>
+        </div>
+        <div
+          class="product-grid marketplace-grid"
+          id="product-grid"
+          aria-live="polite"
+        >
+          <p class="loading-message">Loading products...</p>
+        </div>
+      </section>
+
+      <section class="market-promo">
+        <div>
+          <span class="promo-label">THE LITTLE THINGS SALE</span>
+          <h2>Make room for<br />something lovely.</h2>
+          <p>Explore thoughtful essentials and everyday favorites.</p>
+          <a href="#shop"
+            >Find your next favorite <span aria-hidden="true">→</span></a
+          >
+        </div>
+        <div class="promo-art" aria-hidden="true">
+          <span>🧶</span><span>🧴</span><span>✏️</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="market-footer">
+      <a class="market-logo footer-logo" href="/">ELITE<span>MARKET</span></a>
+      <span
+        >Product photography via
+        <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer"
+          >Unsplash</a
+        >.</span
+      >
+      <a href="#shop">Back to products ↑</a>
+    </footer>
+
+    <div class="scrim" id="scrim" hidden></div>
+    <aside
+      class="bag-drawer market-drawer"
+      id="bag-drawer"
+      aria-label="Your shopping cart"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <div>
+          <p class="drawer-kicker">YOUR MARKETPLACE ORDER</p>
+          <h2>Your cart <span id="drawer-count"></span></h2>
+        </div>
+        <div class="drawer-actions">
+          <button
+            class="text-button clear-cart-button"
+            id="clear-cart-button"
+            type="button"
+            hidden
+          >
+            Clear cart
+          </button>
+          <button
+            class="icon-button"
+            type="button"
+            data-close-drawer
+            aria-label="Close cart"
+          >
+            ×
+          </button>
+        </div>
+      </div>
+      <div class="bag-items" id="bag-items"></div>
+      <div class="bag-empty" id="bag-empty">
+        <span aria-hidden="true">🛒</span>
+        <p>Your cart is empty</p>
+        <button class="button button-outline" type="button" data-close-drawer>
+          Explore products
+        </button>
+      </div>
+      <div class="bag-footer" id="bag-footer" hidden>
+        <div class="subtotal-row">
+          <span>Subtotal</span><strong id="subtotal">$0.00</strong>
+        </div>
+        <p class="shipping-note">Shipping and taxes calculated at checkout.</p>
+        <button
+          class="button button-dark checkout-button"
+          id="checkout-button"
+          type="button"
+        >
+          Proceed to checkout <span>→</span>
+        </button>
+      </div>
+    </aside>
+
+    <section
+      class="modal market-modal"
+      id="auth-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-title"
+      hidden
+    >
+      <button
+        class="modal-close"
+        type="button"
+        data-close-modal
+        aria-label="Close"
+      >
+        ×
+      </button>
+      <p class="modal-kicker">WELCOME TO ELITE MARKET</p>
+      <h2 id="auth-title">Sign in to your account</h2>
+      <div class="auth-tabs" role="tablist">
+        <button
+          type="button"
+          class="auth-tab is-active"
+          id="login-tab"
+          role="tab"
+          aria-selected="true"
+        >
+          Sign in
+        </button>
+        <button
+          type="button"
+          class="auth-tab"
+          id="register-tab"
+          role="tab"
+          aria-selected="false"
+        >
+          Create account
+        </button>
+      </div>
+      <form id="auth-form">
+        <label class="form-field" id="name-field" hidden
+          >Your name<input name="name" autocomplete="name" maxlength="80"
+        /></label>
+        <label class="form-field"
+          >Email address<input
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            maxlength="254"
+        /></label>
+        <label class="form-field"
+          >Password<input
+            name="password"
+            type="password"
+            required
+            autocomplete="current-password"
+            minlength="8"
+            maxlength="128"
+        /></label>
+        <p class="form-message" id="auth-message" role="status"></p>
+        <button
+          class="button button-dark form-submit"
+          type="submit"
+          id="auth-submit"
+        >
+          Sign in <span>→</span>
+        </button>
+      </form>
+      <button
+        class="text-button orders-link"
+        id="orders-button"
+        type="button"
+        hidden
+      >
+        See your orders
+      </button>
+    </section>
+
+    <section
+      class="modal market-modal"
+      id="checkout-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="checkout-title"
+      hidden
+    >
+      <button
+        class="modal-close"
+        type="button"
+        data-close-modal
+        aria-label="Close"
+      >
+        ×
+      </button>
+      <p class="modal-kicker">ALMOST YOURS</p>
+      <h2 id="checkout-title">Delivery details</h2>
+      <p class="demo-notice">
+        Demo checkout only. No real payment is processed and no card details are
+        collected.
+      </p>
+      <div class="checkout-summary">
+        <h3>Order summary</h3>
+        <div><span>Items</span><strong id="checkout-count">0</strong></div>
+        <div>
+          <span>Subtotal</span><strong id="checkout-subtotal">$0.00</strong>
+        </div>
+      </div>
+      <form id="checkout-form">
+        <label class="form-field"
+          >Delivery address<textarea
+            name="address"
+            required
+            maxlength="500"
+            rows="3"
+            placeholder="Street, city, postal code"
+          ></textarea>
+        </label>
+        <fieldset class="payment-options">
+          <legend>Payment option</legend>
+          <label
+            ><input type="radio" name="payment_method" value="demo" checked />
+            Demo payment <span>Payment remains pending</span></label
+          >
+          <label
+            ><input type="radio" name="payment_method" value="cod" /> Cash on
+            delivery <span>Pay when your order arrives</span></label
+          >
+        </fieldset>
+        <p class="form-message" id="checkout-message" role="status"></p>
+        <button class="button button-dark form-submit" type="submit">
+          Place demo order <span>→</span>
+        </button>
+      </form>
+    </section>
+
+    <section
+      class="modal market-modal"
+      id="orders-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="orders-title"
+      hidden
+    >
+      <button
+        class="modal-close"
+        type="button"
+        data-close-modal
+        aria-label="Close"
+      >
+        ×
+      </button>
+      <p class="modal-kicker">YOUR ELITE MARKETPLACE</p>
+      <h2 id="orders-title">Your orders</h2>
+      <div id="orders-list" class="orders-list"></div>
+      <button class="text-button orders-link" id="logout-button" type="button">
+        Sign out
+      </button>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
